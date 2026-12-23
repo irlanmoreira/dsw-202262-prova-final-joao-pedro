@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{% block title %}{% endblock %} | SGOficinas</title>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="conteudo">
+            <a class="marca" href="{% url 'oficinas:index' %}">SGOficinas</a>
+            <nav class="menu">
+                <ul>
+                    <li><a href="{% url 'oficinas:index' %}">Início</a></li>
+                    <li><a href="{% url 'oficinas:listagem' %}">Inscrições</a></li>
+                    <li><a href="{% url 'oficinas:nova' %}">Nova inscrição</a></li>
+                </ul>
+            </nav>
+            <div class="usuario">
+                {% if user.is_authenticated %}
+                    <span>Olá, <strong>{{ user.get_username }}</strong></span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="botao secundario" type="submit">Sair</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+        <div class="conteudo">
+            <p>SGOficinas · Desenvolvimento de Sistemas Web · IFRN Campus Pau dos Ferros</p>
+        </div>
+    </footer>
+</body>
+</html>

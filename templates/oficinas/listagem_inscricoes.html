@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscrições{% endblock %}
+
+{% block content %}
+    <header class="topo">
+        <h1>Inscrições</h1>
+        <p class="descricao">Inscrições realizadas nas oficinas.</p>
+    </header>
+
+    <form class="filtros" method="get">
+        <div>
+            <label for="participante">Participante</label>
+            <input type="text" id="participante" name="participante" value="{{ filtro.participante }}" placeholder="Nome do participante">
+        </div>
+        <div>
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria">
+                <option value="">Todas</option>
+                {% for categoria in categorias %}
+                    <option value="{{ categoria.pk }}" {% if filtro.categoria == categoria.pk|stringformat:"s" %}selected{% endif %}>{{ categoria.nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="ano">Ano da oficina</label>
+            <input type="number" id="ano" name="ano" value="{{ filtro.ano }}" placeholder="2027">
+        </div>
+        <button class="botao" type="submit">Buscar</button>
+    </form>
+
+    {% if inscricoes %}
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Participante</th>
+                        <th>Oficina</th>
+                        <th>Categoria</th>
+                        <th>Data da oficina</th>
+                        <th>Inscrito em</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inscricao in inscricoes %}
+                        <tr>
+                            <td>{{ inscricao.pk }}</td>
+                            <td>{{ inscricao.participante.nome }}</td>
+                            <td>{{ inscricao.oficina.titulo }}</td>
+                            <td>{{ inscricao.oficina.categoria.nome }}</td>
+                            <td>{{ inscricao.oficina.data|date:"d/m/Y" }}</td>
+                            <td>{{ inscricao.criada_em|date:"d/m/Y" }}</td>
+                            <td>
+                                <a href="{% url 'oficinas:editar' inscricao.pk %}">Editar</a>
+                                <form method="post" action="{% url 'oficinas:excluir' inscricao.pk %}">
+                                    {% csrf_token %}
+                                    <button class="link-botao" type="submit">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="vazio">Nenhuma inscrição encontrada.</p>
+    {% endif %}
+{% endblock %}

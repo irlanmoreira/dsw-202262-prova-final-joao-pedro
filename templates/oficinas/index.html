@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Início{% endblock %}
+
+{% block content %}
+    <header class="topo">
+        <h1>Semana de Oficinas</h1>
+        <p class="descricao">Visão geral dos dados cadastrados no sistema.</p>
+    </header>
+
+    <div class="numeros">
+        <div class="numero"><strong>{{ total_categorias }}</strong><span>Categorias</span></div>
+        <div class="numero"><strong>{{ total_oficinas }}</strong><span>Oficinas</span></div>
+        <div class="numero"><strong>{{ total_participantes }}</strong><span>Participantes</span></div>
+        <div class="numero"><strong>{{ total_inscricoes }}</strong><span>Inscrições</span></div>
+    </div>
+{% endblock %}
